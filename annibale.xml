@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PixelOS 17 (Android 17) for the Redmi K90, China model (2510DRK44C, annibale).
+  Copy into .repo/local_manifests/ of a PixelOS "seventeen" checkout. See README.md.
+-->
+<manifest>
+  <remote name="annibale" fetch="https://github.com/XinyuWuu" />
+  <remote name="gitlab-rs" fetch="https://gitlab.com/ramshell688" />
+
+  <!-- Device tree (community tree plus this ROM's changes) -->
+  <project path="device/xiaomi/annibale" name="android_device_xiaomi_annibale" remote="annibale" revision="seventeen" />
+  <project path="hardware/xiaomi" name="xiaomi-annibale/android_hardware_xiaomi" remote="github" revision="lineage-24.0" />
+
+  <!-- Kernel prebuilts and vendor blobs: community trees, regenerated for this ROM from the stock CN OS4.0.6.0
+       OTA by device/xiaomi/annibale/extract-os4.sh. Pinned: the regenerated trees are proven
+       identical only from these commits. -->
+  <project path="device/xiaomi/annibale-kernel" name="xiaomi-annibale/android_device_xiaomi_annibale-kernel" remote="github" revision="1de1a259b485155670b1fba04b7445ff37a1ec52" upstream="lineage-24.0" clone-depth="1" />
+  <project path="vendor/xiaomi/annibale" name="proprietary_vendor_xiaomi_annibale" remote="gitlab-rs" revision="1849b6a6e1dc3a7a086fabaed503c4c0ec7a67f5" upstream="lineage-24.0" clone-depth="1" />
+
+  <!-- Product layer for this ROM (no proprietary files): PixelOS product, DeviceControl (charging and
+       performance controls), Updater feed -->
+  <project path="vendor/annibale" name="android_vendor_annibale" remote="annibale" revision="seventeen" />
+
+  <!-- Platform changes needed by this device -->
+  <remove-project name="PixelOS-AOSP/android_frameworks_av" />
+  <project path="frameworks/av" name="android_frameworks_av" groups="pdk,sysui-studio" remote="annibale" revision="seventeen" />
+  <remove-project name="PixelOS-AOSP/android_frameworks_base" />
+  <project path="frameworks/base" name="android_frameworks_base" groups="pdk-cw-fs,pdk-fs,sysui-studio" remote="annibale" revision="seventeen" />
+  <remove-project path="device/qcom/sepolicy_vndr/sm8750" />
+  <project path="device/qcom/sepolicy_vndr/sm8750" name="android_device_qcom_sepolicy_vndr" groups="qcom,pakala-vendor" remote="annibale" revision="seventeen-sm8750" />
+
+  <!-- Dolby UI: crDroid LunarisDolby instead of PixelOS DolbyAtmos (both define the same permission file) -->
+  <remove-project name="PixelOS-AOSP/android_packages_apps_DolbyAtmos" />
+  <project path="packages/apps/LunarisDolby" name="crdroidandroid/android_packages_apps_LunarisDolby" remote="github" revision="17.0" />
+</manifest>
