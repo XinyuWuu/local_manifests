@@ -17,8 +17,12 @@
   <project path="device/xiaomi/annibale-kernel" name="xiaomi-annibale/android_device_xiaomi_annibale-kernel" remote="github" revision="1de1a259b485155670b1fba04b7445ff37a1ec52" upstream="lineage-24.0" clone-depth="1" />
   <project path="vendor/xiaomi/annibale" name="proprietary_vendor_xiaomi_annibale" remote="gitlab-rs" revision="1849b6a6e1dc3a7a086fabaed503c4c0ec7a67f5" upstream="lineage-24.0" clone-depth="1" />
 
+  <!-- Recents follows the owner’s Pixel/Kixel Home selection after a restart. -->
+  <project path="packages/apps/KISS" name="KISS" remote="annibale" revision="annibale" />
+  <project path="packages/apps/Kixel" name="Kixel" remote="annibale" revision="seventeen" />
+
   <!-- Product layer for this ROM (no proprietary files): PixelOS product, DeviceControl (charging and
-       performance controls), Updater feed -->
+       performance controls), Updater feed and integrated Kixel -->
   <project path="vendor/annibale" name="android_vendor_annibale" remote="annibale" revision="seventeen" />
 
   <!-- Platform changes needed by this device -->

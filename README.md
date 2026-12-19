@@ -22,6 +22,15 @@ git clone https://github.com/XinyuWuu/local_manifests .repo/local_manifests
 repo sync -c --no-tags
 ```
 
+Those commands follow the current development branches. Rebuild a published release from its
+`manifest-pinned.xml` attachment as the primary Repo manifest instead, without adding this local
+manifest a second time. It records the exact Launcher3, Kixel and KISS revisions. The device
+owner can choose Pixel Launcher or Kixel under Android’s Default Home app settings. Home
+changes immediately; Kixel offers a restart to make Recents follow. If switching back from
+Pixel, open Kixel Home once to apply the choice if it has not been running. Other Home apps
+leave Recents unchanged. Notification access is manual by default. Kixel's optional Home
+setting pauses and restores existing grants for the two launchers as Home changes.
+
 Kernel prebuilts and vendor blobs are regenerated from the public stock CN OS4.0.6.0 full OTA,
 [annibale-ota_full-OS4.0.6.0.XPKCNXM-user-17.0-0207c91df5.zip](https://bigota.d.miui.com/OS4.0.6.0.XPKCNXM/annibale-ota_full-OS4.0.6.0.XPKCNXM-user-17.0-0207c91df5.zip)
 (9.4 GB):
@@ -46,7 +55,9 @@ m pixelos
 | Path | Repository | Changes |
 |---|---|---|
 | `device/xiaomi/annibale` | [android_device_xiaomi_annibale](https://github.com/XinyuWuu/android_device_xiaomi_annibale) | community device tree plus this ROM's changes |
-| `vendor/annibale` | [android_vendor_annibale](https://github.com/XinyuWuu/android_vendor_annibale) | product layer (no proprietary files): PixelOS product, DeviceControl (charging and performance controls), update feed |
+| `vendor/annibale` | [android_vendor_annibale](https://github.com/XinyuWuu/android_vendor_annibale) | product layer (no proprietary files): DeviceControl, update feed and Kixel Home integration |
+| `packages/apps/Kixel` | [Kixel](https://github.com/XinyuWuu/Kixel) | Launcher3 Home with KISS search, built into the system extension |
+| `packages/apps/KISS` | [KISS integration](https://github.com/XinyuWuu/KISS) | GPLv3+ search library for Kixel, based on Neamar/KISS |
 | `frameworks/av` | [android_frameworks_av](https://github.com/XinyuWuu/android_frameworks_av) | HyperOS Camera access, Codec2 YUV buffers, Dolby offload |
 | `frameworks/base` | [android_frameworks_base](https://github.com/XinyuWuu/android_frameworks_base) | Play Integrity hooks stay out of the way, full resolution quad-CFA RAW in DngCreator |
 | `device/qcom/sepolicy_vndr/sm8750` | [android_device_qcom_sepolicy_vndr](https://github.com/XinyuWuu/android_device_qcom_sepolicy_vndr) | secure CDSP device for platform apps |
