@@ -16,6 +16,19 @@ codename and has not been tested.
 
 ## Build
 
+To build what a release was built from, use the `manifest-pinned.xml` attached to that release. It fixes the exact
+revision of every project, ours included:
+
+```sh
+mkdir pixelos && cd pixelos
+repo init -u https://github.com/PixelOS-AOSP/android_manifest.git -b seventeen-qpr2 --git-lfs
+cp /path/to/manifest-pinned.xml .repo/manifests/
+repo init -m manifest-pinned.xml
+repo sync -c --no-tags
+```
+
+To follow the current development branches instead, use this local manifest:
+
 ```sh
 mkdir pixelos && cd pixelos
 repo init -u https://github.com/PixelOS-AOSP/android_manifest.git -b seventeen-qpr2 --git-lfs
@@ -23,15 +36,8 @@ git clone -b seventeen-qpr2 https://github.com/XinyuWuu/local_manifests .repo/lo
 repo sync -c --no-tags
 ```
 
-These commands follow the current development branches. To build exactly what a release was built from, use the
-`manifest-pinned.xml` attached to that release instead, without this local manifest:
-
-```sh
-repo init -u https://github.com/PixelOS-AOSP/android_manifest.git -b seventeen-qpr2 --git-lfs
-cp /path/to/manifest-pinned.xml .repo/manifests/
-repo init -m manifest-pinned.xml
-repo sync -c --no-tags
-```
+This can stop building for a while: when PixelOS changes `frameworks/base` or `frameworks/av` together with another
+project, our forks of those two have to be updated first.
 
 Kernel prebuilts and vendor blobs are regenerated from the public stock CN OS4.0.6.0 full OTA,
 [annibale-ota_full-OS4.0.6.0.XPKCNXM-user-17.0-0207c91df5.zip](https://bigota.d.miui.com/OS4.0.6.0.XPKCNXM/annibale-ota_full-OS4.0.6.0.XPKCNXM-user-17.0-0207c91df5.zip)
